@@ -18,8 +18,7 @@ body.ios #spacer{height:220vh}
 #swipe svg{width:110px;height:110px;animation:up 1.1s ease-in-out infinite}
 @keyframes up{0%{transform:translateY(30px);opacity:.3}60%{transform:translateY(-20px);opacity:1}100%{transform:translateY(-20px);opacity:0}}
 </style></head><body>
-<div id="spacer"></div>
-<div id="swipe" aria-label="Swipe up for full screen"><svg viewBox="0 0 48 48" fill="none" stroke="#ece8f2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 40V10"/><path d="M14 20l10-10 10 10"/></svg></div>
+<div id="swipe" hidden></div>
 <form id="f" autocomplete="off" style="position:fixed;inset:0;margin:auto;height:max-content">
 <h1>Sweep Sword</h1><p>Enter the password to play</p>
 <label for="pw" style="position:absolute;left:-9999px">Password</label>
@@ -46,8 +45,7 @@ const sw = document.getElementById('swipe');
 function isFull(){ return innerHeight >= Math.min(screen.width, screen.height) - 24; }
 let swOff = false;
 sw.addEventListener('click', () => { swOff = true; sw.style.display = 'none'; });
-function check(){ const need = !swOff && isIOS && !standalone && innerWidth > innerHeight && !isFull() && !!document.querySelector('iframe'); sw.style.display = need ? 'grid' : 'none'; }
-if (isIOS && !standalone) document.body.classList.add('ios');
+function check(){ return; const need = !swOff && isIOS && !standalone && innerWidth > innerHeight && !isFull() && !!document.querySelector('iframe'); sw.style.display = need ? 'grid' : 'none'; }
 for (const ev of ['resize', 'scroll', 'orientationchange']) addEventListener(ev, () => setTimeout(check, 60));
 document.getElementById('f').addEventListener('submit', async e => {
   e.preventDefault();
