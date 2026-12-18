@@ -44,7 +44,9 @@ const isIOS = /iP(hone|od)/.test(navigator.userAgent);
 const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
 const sw = document.getElementById('swipe');
 function isFull(){ return innerHeight >= Math.min(screen.width, screen.height) - 24; }
-function check(){ const need = isIOS && !standalone && innerWidth > innerHeight && !isFull() && !!document.querySelector('iframe'); sw.style.display = need ? 'grid' : 'none'; }
+let swOff = false;
+sw.addEventListener('click', () => { swOff = true; sw.style.display = 'none'; });
+function check(){ const need = !swOff && isIOS && !standalone && innerWidth > innerHeight && !isFull() && !!document.querySelector('iframe'); sw.style.display = need ? 'grid' : 'none'; }
 if (isIOS && !standalone) document.body.classList.add('ios');
 for (const ev of ['resize', 'scroll', 'orientationchange']) addEventListener(ev, () => setTimeout(check, 60));
 document.getElementById('f').addEventListener('submit', async e => {
